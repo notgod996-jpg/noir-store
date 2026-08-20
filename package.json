@@ -1,0 +1,14 @@
+{
+  "name": "cod-dropshipping-store",
+  "version": "2.0.0",
+  "description": "Simple COD dropshipping store with admin product management and email order notifications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}

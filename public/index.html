@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070a">
+<title>NOIR — Premium Shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="noise"></div>
+<div id="progress"></div>
+<header class="top">
+  <a class="brand" href="#"><span>NOIR</span><i>STORE</i></a>
+  <nav>
+    <a href="#shop">Shop</a><a href="#why">Why Us</a><a href="#story">Story</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">Bag <span id="cartCount">0</span></button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span></span> COD • PAN INDIA DELIVERY</p>
+    <h1>Things worth<br><em>bringing home.</em></h1>
+    <p class="hero-sub">Curated finds. Clean design. Cash on Delivery.<br>Discover something you didn't know you needed.</p>
+    <a class="hero-cta" href="#shop"><span>Explore collection</span><b>↓</b></a>
+  </div>
+  <div class="hero-orbit">
+    <div class="orbit-ring"></div><div class="orbit-dot"></div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=85" alt="Featured product">
+      <div class="floating-label"><small>FEATURED FIND</small><strong>Galaxy Light</strong></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span> SCROLL TO DISCOVER</div>
+</section>
+
+<section class="marquee"><div>NEW DROPS <b>✦</b> COD AVAILABLE <b>✦</b> CURATED DAILY <b>✦</b> NEW DROPS <b>✦</b> COD AVAILABLE <b>✦</b></div></section>
+
+<section id="shop" class="shop section">
+  <div class="section-top reveal">
+    <div><p class="eyebrow">01 / COLLECTION</p><h2>Made to <em>stand out.</em></h2></div>
+    <p class="section-note">Simple products. <br>Unexpected details.</p>
+  </div>
+  <div id="products" class="grid"></div>
+</section>
+
+<section id="why" class="features section">
+  <div class="feature reveal"><span>01</span><h3>Cash first.</h3><p>No card? No problem. Pay when your order arrives at your door.</p></div>
+  <div class="feature reveal"><span>02</span><h3>Curated finds.</h3><p>We focus on useful, giftable and visually interesting products.</p></div>
+  <div class="feature reveal"><span>03</span><h3>Easy checkout.</h3><p>A clean checkout that asks only for what delivery actually needs.</p></div>
+</section>
+
+<section id="story" class="story section reveal">
+  <div class="story-number">NO<br>IR</div>
+  <div><p class="eyebrow">02 / THE IDEA</p><h2>Less noise.<br><em>More wow.</em></h2><p>NOIR is built around a simple idea: online shopping should feel exciting, not exhausting.</p></div>
+</section>
+
+<footer><div class="brand"><span>NOIR</span><i>STORE</i></div><p>© 2026 NOIR. Crafted for the curious.</p><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></footer>
+</main>
+
+<div id="cartModal" class="modal hidden"><div class="modal-card"><button class="close" onclick="closeCart()">×</button><p class="eyebrow">YOUR BAG</p><h2>Ready to go?</h2><div id="cartItems"></div><div id="cartTotal" class="total"></div><button id="checkoutBtn" class="primary" onclick="openCheckout()">Checkout — COD <span>→</span></button></div></div>
+
+<div id="checkoutModal" class="modal hidden"><div class="modal-card checkout"><button class="close" onclick="closeCheckout()">×</button><p class="eyebrow">FINAL STEP</p><h2>Where should we<br><em>deliver it?</em></h2><p class="muted">Payment method: <b>Cash on Delivery</b></p>
+<form id="checkoutForm">
+<label>Full Name<input name="name" required maxlength="100" placeholder="Your name"></label>
+<label>Mobile Number<input name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number"></label>
+<label>Email <span>optional</span><input name="email" type="email" placeholder="For order updates"></label>
+<label>House / Flat / Building<input name="house" required placeholder="House no., building name"></label>
+<label>Area / Street<input name="area" required placeholder="Street, sector, locality"></label>
+<label>Landmark <span>optional</span><input name="landmark" placeholder="Nearby landmark"></label>
+<div class="two"><label>City<input name="city" required></label><label>State<input name="state" required></label></div>
+<label>Pincode<input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+<div id="checkoutSummary" class="summary"></div><button class="primary" type="submit">Place COD Order <span>→</span></button>
+</form></div></div>
+
+<div id="successModal" class="modal hidden"><div class="modal-card success"><div class="success-icon">✓</div><p class="eyebrow">ORDER CONFIRMED</p><h2>It's on its way.</h2><p id="successText"></p><button class="primary" onclick="location.reload()">Continue shopping <span>→</span></button></div></div>
+<script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — COD Store</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.admin{max-width:1100px;margin:auto;padding:35px 18px}.panel{background:#fff;padding:20px;border-radius:16px;margin:18px 0;border:1px solid #eee}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin input,.admin textarea,.admin select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:5px 0 12px}.admin textarea{min-height:90px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}.thumb{width:65px;height:55px;object-fit:cover;border-radius:7px}.danger{background:#a71919;color:white;border:0;padding:8px;border-radius:8px}.status{padding:7px;border-radius:7px}
+@media(max-width:700px){.row{grid-template-columns:1fr}.table{font-size:12px;display:block;overflow:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">STORE ADMIN</div><a href="/" style="color:#111">View Store</a></header>
+<main class="admin">
+  <div id="login" class="panel">
+    <h2>Admin Login</h2>
+    <input id="key" type="password" placeholder="Admin key">
+    <button class="primary" onclick="login()">Enter Admin Panel</button>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Add Product</h2>
+      <div class="row">
+        <div><label>Name<input id="pname"></label></div>
+        <div><label>Image URL<input id="pimage" placeholder="https://..."></label></div>
+      </div>
+      <label>Description<textarea id="pdesc"></textarea></label>
+      <div class="row">
+        <div><label>Selling Price<input id="pprice" type="number"></label></div>
+        <div><label>Original Price<input id="poriginal" type="number"></label></div>
+      </div>
+      <label>Stock<input id="pstock" type="number" value="999"></label>
+      <button class="primary" onclick="addProduct()">Add Product</button>
+    </div>
+
+    <div class="panel">
+      <h2>Products</h2>
+      <div id="products"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Orders</h2>
+      <div id="orders"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+let key = "";
+const $=id=>document.getElementById(id);
+
+function login(){
+  key=$("key").value;
+  if(!key) return alert("Enter admin key");
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  loadAll();
+}
+async function api(url,opt={}){
+  opt.headers={...(opt.headers||{}),"x-admin-key":key,"Content-Type":"application/json"};
+  const r=await fetch(url,opt), d=await r.json();
+  if(!r.ok) throw new Error(d.error||"Request failed");
+  return d;
+}
+async function loadAll(){await loadProducts();await loadOrders();}
+async function loadProducts(){
+  const ps=await api("/api/admin/products");
+  $("products").innerHTML=`<table class="table"><tr><th>Image</th><th>Product</th><th>Price</th><th>Stock</th><th>Action</th></tr>${
+    ps.map(p=>`<tr><td><img class="thumb" src="${esc(p.image)}"></td><td><b>${esc(p.name)}</b><br><small>${esc(p.description)}</small></td><td>₹${p.price}</td><td>${p.stock}</td><td><button class="danger" onclick="deleteProduct(${p.id})">Hide</button></td></tr>`).join("")
+  }</table>`;
+}
+async function loadOrders(){
+  const os=await api("/api/admin/orders");
+  $("orders").innerHTML=`<table class="table"><tr><th>Order</th><th>Customer</th><th>Product</th><th>Address</th><th>Total</th><th>Status</th></tr>${
+    os.map(o=>`<tr><td><b>${esc(o.order_code)}</b><br>${esc(o.created_at)}</td>
+    <td>${esc(o.customer_name)}<br>${esc(o.phone)}<br>${esc(o.email||"")}</td>
+    <td>${esc(o.product_name)} × ${o.quantity}</td>
+    <td>${esc(o.house)}, ${esc(o.area)}<br>${esc(o.landmark||"")}<br>${esc(o.city)}, ${esc(o.state)} - ${esc(o.pincode)}</td>
+    <td>₹${o.total}<br>COD</td>
+    <td><select class="status" onchange="setStatus(${o.id},this.value)">
+      ${["New","Confirmed","Shipped","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+    </select></td></tr>`).join("")
+  }</table>`;
+}
+async function addProduct(){
+  const body={name:$("pname").value,image:$("pimage").value,description:$("pdesc").value,price:$("pprice").value,originalPrice:$("poriginal").value,stock:$("pstock").value};
+  await api("/api/admin/products",{method:"POST",body:JSON.stringify(body)});
+  ["pname","pimage","pdesc","pprice","poriginal"].forEach(id=>$(id).value=""); $("pstock").value=999;
+  await loadProducts(); alert("Product added");
+}
+async function deleteProduct(id){if(confirm("Hide this product?")){await api("/api/admin/products/"+id,{method:"DELETE"});loadProducts()}}
+async function setStatus(id,status){await api("/api/admin/orders/"+id,{method:"PATCH",body:JSON.stringify({status})});}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+</script>
+</body>
+</html>
